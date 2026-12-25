@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute">
+  <symbol id="mark" viewBox="0 0 36 42" fill="currentColor" stroke="none">
+    <path d="M0 16 7 12V38L0 42ZM14 10 21 6V32L14 36ZM28 4 35 0V26L28 30Z"/>
+  </symbol>
+  <symbol id="bars" viewBox="0 0 36 22"><path d="M0 4H36 M0 18H36" stroke-width="3.2"/></symbol>
+  <symbol id="cross" viewBox="0 0 28 28"><path d="M3 3 25 25 M3 25 25 3"/></symbol>
+  <symbol id="arrow-down" viewBox="0 0 24 32"><path d="M12 0V29 M1 18 12 29 23 18"/></symbol>
+  <symbol id="arrow-up" viewBox="0 0 24 32"><path d="M12 32V3 M1 14 12 3 23 14"/></symbol>
+  <symbol id="arrow-right" viewBox="0 0 32 24"><path d="M0 12H29 M18 1 29 12 18 23"/></symbol>
+  <symbol id="external" viewBox="0 0 24 24"><path d="M4 20 20 4M5 4H20V19"/></symbol>
+  <symbol id="expand" viewBox="0 0 24 24"><path d="M2 9V3H9 M15 3H22V9 M22 15V21H15 M9 21H2V15"/></symbol>
+  <symbol id="film" viewBox="0 0 26 24"><path d="M1 3H25V21H1ZM5 3V21M21 3V21M1 9H5M1 15H5M21 9H25M21 15H25"/></symbol>
+</svg>

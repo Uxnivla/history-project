@@ -1,0 +1,167 @@
+/* Keep the portrait in the frame as the reader scrolls the actual document. */
+.profile {
+  --head-space: calc(var(--top) + 52px);
+  --foot-space: calc(var(--foot) + 48px);
+  --matte: linear-gradient(90deg, var(--ink) 43%, #080808ee 48%, #08080888 56%, transparent 69%);
+}
+.profile .stage {
+  position:relative;
+  display:block;
+  overflow:visible;
+}
+.profile .scene {
+  position:sticky;
+  top:0;
+  height:100dvh;
+  margin-bottom:-100dvh;
+  scale:none;
+}
+.profile .negative {
+  width:min(76vw,120svh);
+  left:75%;
+  top:.5svh;
+  translate:-51% -7%;
+  mask-image:linear-gradient(90deg,transparent 6%,#000 20%,#000 87%,transparent 94%),
+             linear-gradient(180deg,transparent 6%,#000 13%,#000 78%,transparent 94%);
+  mask-composite:intersect;
+}
+.profile .scene::after {
+  background:var(--matte),linear-gradient(180deg,#080808ad,transparent 22%,transparent 65%,#080808e6);
+}
+.profile-copy {
+  position:relative;
+  margin-left:var(--pad);
+  width:min(48vw,850px);
+  padding-top:max(14svh,calc(var(--head-space) + 18px));
+  padding-bottom:calc(var(--foot-space) + max(56px,10svh));
+}
+.profile-heading { margin-bottom:clamp(26px,4svh,62px) }
+.period {
+  display:flex;
+  align-items:center;
+  gap:.55em;
+  font:600 clamp(17px,1.48vw,29px)/1 Barlow,sans-serif;
+  color:var(--yellow);
+  letter-spacing:.09em;
+}
+.period span { width:2.4em;height:2px;background:currentColor }
+#ford-title {
+  font:400 min(9.65vw,16svh,180px)/1.02 var(--display);
+  text-transform:uppercase;
+  letter-spacing:-.022em;
+  margin:.085em 0 0 -.026em;
+}
+#ford-title::after {
+  content:"";display:inline-block;background:var(--yellow);
+  width:.134em;height:.134em;margin-left:.048em;
+}
+.essay-part {
+  scroll-margin-top:calc(var(--head-space) + 28px);
+  font:400 clamp(18px,1.4vw,25px)/1.49 Georgia,"Times New Roman",serif;
+  color:#f2f0e9;
+}
+.essay-part + .essay-part {
+  margin-top:clamp(28px,4.2svh,56px);
+  border-top:1px solid #fffdf52b;
+  padding-top:clamp(32px,6svh,80px);
+}
+.essay-part h3 {
+  display:flex;
+  align-items:baseline;
+  gap:.53em;
+  margin:0 0 .5em;
+  font:600 clamp(29px,2.45vw,45px)/1.12 Barlow,sans-serif;
+  color:var(--paper);
+  text-wrap:balance;
+}
+.essay-part h3 span { color:var(--yellow);font-variant-numeric:tabular-nums }
+.essay-part p { text-wrap:pretty }
+.source-link {
+  display:inline-flex;
+  gap:.7em;
+  align-items:baseline;
+  margin-top:.7em;
+  padding:.5em 0;
+  font:500 clamp(17px,1.3vw,23px)/1.25 Barlow,sans-serif;
+  color:#d7d5ce;
+}
+.source-link > span:first-child {
+  color:var(--yellow);
+  font-size:.82em;
+  font-weight:600;
+  letter-spacing:.11em;
+  text-transform:uppercase;
+}
+.source-link .symbol { display:inline;width:.78em;height:.78em;margin-left:.45em;color:var(--yellow) }
+.source-end {white-space:nowrap}
+.source-link:is(:hover,:focus-visible) { color:var(--paper);text-decoration:underline;text-underline-offset:4px }
+.profile .source-link {
+  scroll-margin-block:calc(var(--head-space) + 36px) calc(var(--foot-space) + 36px);
+}
+.profile .photo-open {
+  position:absolute;
+  bottom:var(--foot);
+  right:calc(var(--pad) + max(18vw,206px));
+}
+.profile .photo-open .symbol {color:var(--yellow)}
+.read-on { display:none }
+.slides .profile :is(.photo-open,.read-on,.advance) {position:fixed;z-index:3}
+.slides .profile:not(.finished) .advance {display:none}
+.slides .profile:not(.finished) .read-on {display:flex}
+.slides .profile-copy {
+  /* Fade only the text at the fixed navigation, leaving the portrait visible. */
+  --start:calc(var(--reading-y,0px) + var(--head-space));
+  --end:calc(var(--reading-y,0px) + 100dvh - var(--foot-space));
+  mask-image:linear-gradient(transparent var(--start),#000 calc(var(--start) + 18px),
+                        #000 calc(var(--end) - 20px),transparent var(--end));
+}
+.menu-art .portrait { object-position:50% 20%;transform:scale(1.15);transform-origin:50% 30% }
+.index { padding-block:2svh;gap:clamp(3px,.7svh,12px) }
+.index a { font-size:clamp(34px,min(7.15vw,10svh),140px) }
+
+@media(max-width:960px) and (min-width:761px) and (min-aspect-ratio:1/1) {
+  .profile-copy {width:51vw}
+  .profile {--matte:linear-gradient(90deg,var(--ink) 44%,#080808d9 53%,transparent 74%)}
+  .profile .negative {left:78%}
+}
+@media(max-width:760px),(max-aspect-ratio:1/1) {
+  .profile .scene {position:absolute;height:calc(102vw + 40px);margin:0}
+  .profile .negative {width:116%;left:50%;top:32px;translate:-50% -6.5%;
+    mask-image:linear-gradient(180deg,transparent 6%,#000 18%)}
+  .profile .scene::after {
+    background:linear-gradient(180deg,#080808bd,transparent 33%,transparent 43%,#08080877 60%,var(--ink) 90%),
+               linear-gradient(28deg,#080808bb 30%,transparent 55%);
+  }
+  .profile-copy {width:auto;margin-inline:var(--pad);padding-top:calc(62vw + 38px)}
+  .profile .stage button.photo-open {
+    position:absolute;top:calc(62vw + 26px);bottom:auto;right:var(--pad);
+    min-width:44px;justify-content:center;
+  }
+  .profile .photo-open span {display:none}
+  .profile .photo-open .symbol {color:var(--paper);width:1.25em;height:1.25em}
+  #ford-title {font-size:18.2vw}
+  .period {font-size:clamp(16px,3.6vw,24px)}
+  .essay-part {font-size:clamp(17px,2.7vw,22px)}
+  .essay-part h3 {font-size:clamp(26px,5.5vw,38px);gap:.42em}
+  .profile-heading {margin-bottom:clamp(27px,6.5vw,52px)}
+  .index a {font-size:min(13vw,9svh);line-height:1.1}
+  .index {gap:1.4svh}
+}
+@media(max-width:560px) {
+  #progress a {width:7vw}
+  .profile .read-on {font-size:clamp(15px,4.3vw,19px)}
+  .profile .photo-open {font-size:16px;gap:.4em}
+  .strip button {width:clamp(26px,calc((100vw - 126px - var(--pad) * 2) / 6),60px)}
+}
+@media(max-height:540px) and (min-aspect-ratio:1/1) {
+  .index {gap:0;padding-block:1.2svh}
+  .index a {font-size:min(9svh,8vw);min-height:36px}
+  .profile-copy {padding-top:calc(var(--head-space) + 24px);width:52vw}
+  .profile .negative {width:120svh;left:77%;top:1svh}
+  .profile .scene {position:sticky;height:100dvh;margin-bottom:-100dvh}
+  .profile .scene::after {background:var(--matte),linear-gradient(180deg,#080808ad,transparent 28%,transparent 60%,#080808d6)}
+  #ford-title {font-size:10vw}
+  .profile .photo-open {font-size:16px}
+  .profile .stage button.photo-open {top:auto;bottom:var(--foot);right:calc(var(--pad) + 192px)}
+  .slides .profile .stage button.photo-open {position:fixed}
+}

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090909">
+  <meta name="description" content="Explore the assembly line through archival photographs and the story of Henry Ford, the Model T and the Five-Dollar Day.">
+  <title>The Assembly Line — World History</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 42'%3E%3Cpath fill='%23ffda14' d='M0 16 7 12V38L0 42ZM14 10 21 6V32L14 36ZM28 4 35 0V26L28 30Z'/%3E%3C/svg%3E">
+  <style>{{styles}}</style>
+</head>
+<body>
+  {{icons}}
+  <header class="mast">
+    <a class="brand" href="#opening" aria-label="World History, return to opening">
+      <svg class="symbol" aria-hidden="true"><use href="#mark"/></svg>World History
+    </a>
+    <button type="button" id="menu-toggle" class="menu-switch" aria-haspopup="dialog" aria-controls="menu" aria-expanded="false">
+      Chapters<svg class="symbol" aria-hidden="true"><use href="#bars"/></svg>
+    </button>
+  </header>
+  <main>
+    {{sections}}
+  </main>
+  <nav id="progress" aria-label="Jump to a section">
+    <span id="position" aria-hidden="true">01</span>
+    {{progress}}
+  </nav>
+
+  <dialog id="menu" aria-labelledby="menu-title">
+    <div class="menu-art" aria-hidden="true"></div>
+    <div class="mast panel-top">
+      <h2 id="menu-title" class="brand"><svg class="symbol" aria-hidden="true"><use href="#mark"/></svg>Chapters</h2>
+      <button type="button" class="close" data-close autofocus>Close<svg class="symbol" aria-hidden="true"><use href="#cross"/></svg></button>
+    </div>
+    <nav class="index" aria-label="Chapters">{{menu}}</nav>
+    <button type="button" id="credits-toggle" aria-haspopup="dialog" aria-controls="credits"><svg class="symbol" aria-hidden="true"><use href="#film"/></svg>Photo credits</button>
+  </dialog>
+
+  <dialog id="credits" aria-labelledby="credits-title">
+    <div class="mast panel-top">
+      <h2 id="credits-title" class="brand"><svg class="symbol" aria-hidden="true"><use href="#mark"/></svg>Photo credits</h2>
+      <button type="button" class="close" data-close autofocus>Close<svg class="symbol" aria-hidden="true"><use href="#cross"/></svg></button>
+    </div>
+    <div class="gallery">
+      <div class="print"><img id="full-photo" alt=""></div>
+      <div class="records" aria-live="polite" aria-atomic="true">{{records}}</div>
+    </div>
+    <div class="viewer-controls">
+      <button type="button" class="previous" aria-label="Previous photograph"><svg class="symbol" aria-hidden="true"><use href="#arrow-right"/></svg></button>
+      <div class="strip" role="group" aria-label="Photographs">{{strip}}</div>
+      <button type="button" class="next" aria-label="Next photograph"><svg class="symbol" aria-hidden="true"><use href="#arrow-right"/></svg></button>
+    </div>
+  </dialog>
+  <script>{{script}}</script>
+  <!-- Font copyright and licenses
+{{licenses}}
+  -->
+</body>
+</html>

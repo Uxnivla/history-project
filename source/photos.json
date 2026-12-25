@@ -1,0 +1,80 @@
+[
+  {
+    "id": "opening",
+    "file": "assembly.jpg",
+    "alt": "Two workers lean over the exposed engine and steering wheel of a car on a raised assembly track.",
+    "title": "Assembly",
+    "date": "May 7, 1923",
+    "byline": "Detroit Publishing Co.",
+    "holding": "Library of Congress",
+    "record": "LC-DIG-det-4a27966",
+    "link": "https://www.loc.gov/item/2016797152/",
+    "source": "https://tile.loc.gov/storage-services/master/pnp/det/4a20000/4a27000/4a27900/4a27966u.tif",
+    "rights": "No known restrictions on publication."
+  },
+  {
+    "id": "chapter-1",
+    "file": "workers.jpg",
+    "alt": "Men in working caps assemble circular metal parts at a long bench in Ford’s Highland Park plant.",
+    "title": "Workers on the First Moving Assembly Line",
+    "date": "1913",
+    "byline": "Photographer unknown",
+    "holding": "U.S. National Archives",
+    "record": "306-PSE-73-1534 · 1633486",
+    "link": "https://docsteach.org/document/workers-first-moving-assembly-line/",
+    "source": "https://commons.wikimedia.org/wiki/File:Ford_assembly_line_-_1913.jpg",
+    "rights": "Public domain according to DocsTeach."
+  },
+  {
+    "id": "chapter-2",
+    "file": "chassis.jpg",
+    "alt": "A line of unfinished Model T chassis rolls past the columns of the Highland Park plant.",
+    "title": "Ford Motor Company’s Highland Park Plant",
+    "date": "Circa 1913",
+    "byline": "Photographer unknown",
+    "holding": "Library of Congress",
+    "record": "LC-USZ62-19261",
+    "link": "https://www.loc.gov/resource/cph.3a20510/",
+    "source": "https://tile.loc.gov/storage-services/master/pnp/cph/3a20000/3a20000/3a20500/3a20510u.tif",
+    "rights": "No known restrictions on publication."
+  },
+  {
+    "id": "henry-ford",
+    "file": "henry-ford-1919.jpg",
+    "alt": "Henry Ford in a dark suit and patterned tie, looking slightly to the left.",
+    "title": "Henry Ford",
+    "date": "1919",
+    "byline": "Hartsook",
+    "holding": "Library of Congress · National Photo Company Collection",
+    "record": "LCCN 94506959",
+    "link": "https://commons.wikimedia.org/wiki/File%3AHenry_Ford%2C_head-and-shoulders_portrait%2C_facing_slightly_left%29_-_Hartsook_photo_LCCN94506959.jpg",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/8/84/Henry_Ford,_head-and-shoulders_portrait,_facing_slightly_left%29_-_Hartsook_photo_LCCN94506959.jpg",
+    "rights": "Public domain in the United States. No known restrictions on publication."
+  },
+  {
+    "id": "chapter-3",
+    "file": "copenhagen.jpg",
+    "alt": "A mechanic works next to a front wheel, with other workers spaced along the line behind him.",
+    "title": "Ford Assembly Line in Copenhagen",
+    "date": "1923",
+    "byline": "Peter Elfelt",
+    "holding": "Royal Danish Library",
+    "record": "Heimdalsgade · Copenhagen",
+    "link": "https://commons.wikimedia.org/wiki/File:Ford_assembly_line_in_Copenhagen_1923.jpg",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/1/1f/Ford_assembly_line_in_Copenhagen_1923.jpg",
+    "rights": "Public domain mark on Wikimedia Commons."
+  },
+  {
+    "id": "chapter-4",
+    "file": "exterior.jpg",
+    "alt": "Outside a Ford factory, workers guide car bodies down a ramp to the waiting chassis.",
+    "title": "Ford Assembly Line",
+    "date": "1913",
+    "byline": "Photographer unknown",
+    "holding": "Wikimedia Commons",
+    "record": "AssemblyLine.jpg",
+    "link": "https://commons.wikimedia.org/wiki/File:AssemblyLine.jpg",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/d/d0/AssemblyLine.jpg",
+    "rights": "Marked as public domain in the United States on Wikimedia Commons."
+  }
+]
