@@ -1,12 +1,15 @@
 # The Assembly Line
 
-An offline, photo-led website for a world history project about the twentieth-century assembly line.
+A photo-led world history project website about the twentieth-century assembly line.
 
-The site is a single self-contained file: [`index.html`](index.html). Open it in a browser to explore it. The photographs, fonts, styles and scripts are embedded, so no server is required. The "View source" links open external archive records and need an internet connection.
+**Live site:** <https://uxnivla.github.io/history-project/>
+
+The hosted page is [`index.html`](index.html), which loads its images and fonts from `source/`. The separate [`offline/assembly-line-offline.html`](offline/assembly-line-offline.html) is a single self-contained file for sharing without a server. Its "View source" links open external archive records and need an internet connection.
 
 ## Repository contents
 
-- `index.html` — the built, self-contained site (the file to open or share)
+- `index.html` — the hosted entry page, built from `source/` with external image and font assets
+- `offline/assembly-line-offline.html` — the self-contained copy with all images and fonts embedded (about 7.5 MB)
 - `source/` — editable templates, chapter content, CSS, JavaScript, image derivatives and fonts
 - `originals/` — the original archival image files
 
@@ -15,10 +18,11 @@ The site is a single self-contained file: [`index.html`](index.html). Open it in
 From the repository root:
 
 ```bash
-python3 source/build.py
+python3 source/build.py            # rebuild index.html for the hosted site
+python3 source/build.py --offline  # rebuild offline/assembly-line-offline.html
 ```
 
-The script reads from `source/` and regenerates `index.html`. Editable chapter content lives in `source/chapters/`.
+The script reads from `source/` and regenerates the respective page. Editable chapter content lives in `source/chapters/`.
 
 ## Credits and licenses
 
@@ -26,4 +30,6 @@ Photo credits and archive links are recorded in `source/photos.json` and shown i
 
 ## Publishing
 
-`index.html` is at the repository root, so GitHub Pages can publish the site directly from the root of the `main` branch.
+GitHub Pages publishes `index.html` from the root of the `main` branch at <https://uxnivla.github.io/history-project/>. Pushing to `main` triggers a new build.
+
+GitHub's file viewer does not preview files larger than 1 MB. The hosted `index.html` is small enough to browse; use the live site for the rendered page, not GitHub's code view.

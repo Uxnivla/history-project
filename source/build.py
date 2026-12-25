@@ -1,4 +1,9 @@
-"""Bundle the exhibit locally with Python 3. No servers or third-party packages."""
+"""Build the exhibit with Python 3. No servers or third-party packages.
+
+python3 source/build.py            # hosted page with external assets
+python3 source/build.py --offline  # self-contained copy for offline sharing
+"""
+from argparse import ArgumentParser
 from base64 import b64encode
 from html import escape
 from pathlib import Path
@@ -24,7 +29,10 @@ def include(template, values):
 def icon(name):
     return f'<svg aria-hidden="true" class="symbol"><use href="#{name}"/></svg>'
 
-def build():
+def build(offline=False):
+    output = (ROOT.parent / "offline" / "assembly-line-offline.html"
+              if offline else ROOT.parent / "index.html")
+    asset_root = "" if offline else ROOT.relative_to(output.parent).as_posix() + "/"
     photos = json.loads(read("photos.json"))
     # Photo order determines the reading sequence, never the chapter number.
     ids = [meta["id"] for meta in photos]
@@ -46,8 +54,9 @@ def build():
             <p>{photo["byline"]}<br>{photo["holding"]}<br>{photo["record"]}</p>
             <a href="{photo["link"]}" target="_blank" rel="noopener noreferrer">View source{icon("external")}<span class="sr"> for {photo["title"]} (opens in a new tab)</span></a>
           </article>''')
-        data = uri("media/"+meta["file"], "image/jpeg")
-        image = f'<img class="negative" src="{data}" alt="{photo["alt"]}" fetchpriority="{"high" if not i else "auto"}" draggable="false">'
+        image_source = (uri("media/"+meta["file"], "image/jpeg")
+                        if offline else asset_root + "media/" + meta["file"])
+        image = f'<img class="negative" src="{image_source}" alt="{photo["alt"]}" fetchpriority="{"high" if not i else "auto"}" draggable="false">'
         if key == "opening":
             sections.append(read("opening.html").replace("{{image}}", image))
             continue
@@ -67,8 +76,11 @@ def build():
             "photo_button":icon("expand"),
             "content":read(f"chapters/{key}.html").strip() if (ROOT / "chapters" / f"{key}.html").exists() else ""
         }))
-    css = include("\n".join(read(name) for name in ("exhibit.css", "responsive.css", "profile.css")), {font:uri(f"type/{font}.ttf","font/ttf")
-                  for font in ["anton", "barlow-medium", "barlow-semibold"]})
+    fonts = ["anton", "barlow-medium", "barlow-semibold"]
+    font_sources = ({font: uri(f"type/{font}.ttf", "font/ttf") for font in fonts}
+                    if offline else
+                    {font: f"{asset_root}type/{font}.ttf" for font in fonts})
+    css = include("\n".join(read(name) for name in ("exhibit.css", "responsive.css", "profile.css")), font_sources)
     html = include(read("layout.html"), {
         "styles":css, "icons":read("icons.svg"), "sections":"\n".join(sections),
         "progress":"\n".join(progress), "menu":"\n".join(menu),
@@ -78,9 +90,12 @@ def build():
     })
     if "{{" in html:
         raise ValueError("Unresolved template key")
-    output = ROOT.parent / "index.html"
+    output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(html,encoding="utf-8")
     print(f"{output} ({output.stat().st_size:,} bytes)")
 
 if __name__ == "__main__":
-    build()
+    parser = ArgumentParser(description=__doc__)
+    parser.add_argument("--offline", action="store_true",
+                        help="write the self-contained copy to offline/assembly-line-offline.html")
+    build(offline=parser.parse_args().offline)
